@@ -1,0 +1,6 @@
+.env
+/qnap-status
+/dist/
+*.tar.gz
+*.zip
+.DS_Store
