@@ -279,8 +279,13 @@ func pollQNAP(cfg config) (qnapStatus, error) {
 }
 
 func newSNMPClient(cfg config) (*gosnmp.GoSNMP, error) {
+	target, err := resolveSNMPTarget(cfg.Host, cfg.SNMPTimeout)
+	if err != nil {
+		return nil, err
+	}
+
 	client := &gosnmp.GoSNMP{
-		Target:  cfg.Host,
+		Target:  target,
 		Port:    cfg.Port,
 		Timeout: cfg.SNMPTimeout,
 		Retries: 1,

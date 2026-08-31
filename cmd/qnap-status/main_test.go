@@ -40,3 +40,36 @@ func TestRenderWidgetEscapesSNMPStrings(t *testing.T) {
 		t.Fatal("unescaped HTML")
 	}
 }
+
+func TestResolveSNMPTargetIPAddress(t *testing.T) {
+	got, err := resolveSNMPTarget("192.168.20.10", time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got != "192.168.20.10" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestResolveSNMPTargetNormalHostname(t *testing.T) {
+	got, err := resolveSNMPTarget("nas.example.com", time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got != "nas.example.com" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestResolveSNMPTargetTrimsWhitespace(t *testing.T) {
+	got, err := resolveSNMPTarget("  192.168.20.10  ", time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got != "192.168.20.10" {
+		t.Fatalf("got %q", got)
+	}
+}
